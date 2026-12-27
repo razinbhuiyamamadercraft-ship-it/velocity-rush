@@ -28,6 +28,15 @@ jobs:
         run: |
           adb start-server
           adb devices
+          
+
+      - name: Diagnose Godot Android export
+        run: |
+          godot --headless --editor --path . --quit 2>&1 | tee godot-diagnostic.log
+          echo "----- Android export preset -----"
+          cat export_presets.cfg
+          echo "----- Project files -----"
+          find . -maxdepth 3 -type f | sort
 
       - uses: firebelley/godot-export@v8.0.0
         with:
